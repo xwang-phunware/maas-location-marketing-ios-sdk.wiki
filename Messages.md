@@ -65,13 +65,13 @@ Create a message deep linking handling class like ([MessageDeepLinkHandler.h](ht
 }
 ````
 
-Then add the following to the end of `application: didFinishLaunchingWithOptions:` method in your application delegate.m file:
+Add the following to `application: didFinishLaunchingWithOptions:` method in your application delegate.m file:
 
 ````objective-c
 [[MessageDeepLinkHandler new] process:launchOptions];
 ````
 
-Then add the following to the end of `application: didReceiveLocalNotification:` method in your application delegate.m file:
+Add the following to `application: didReceiveLocalNotification:` method in your application delegate.m file:
 
 ````objective-c
 [[MessageDeepLinkHandler new] process:notification];
