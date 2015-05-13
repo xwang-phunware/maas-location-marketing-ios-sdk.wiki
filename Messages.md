@@ -49,6 +49,10 @@ The PWLocalpoint posts the corresponding notification once message received or m
 
 And start it like the below:
 ````objective-c
-messageListener = [LPMessageListener new];
 [messageListener startListening];
 ````
+
+
+
+Message Deep Linking
+--------------
