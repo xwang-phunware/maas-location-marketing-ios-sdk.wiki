@@ -57,7 +57,9 @@ And start it like the below:
 Message Deep Linking
 --------------
 
-Add the method in the application delegate.m to open message detail view controller where there is message arrived. **Here is an example that messages in a `UITabBarController`, please update it appropriately according your project**.  
+Create UIAlert helper class ([LPUIAlertView.h](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/Deep%20Linking/PWLMSample/Utils/LPUIAlertView.h) / [LPUIAlertView.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/Deep%20Linking/PWLMSample/Utils/LPUIAlertView.m)).
+
+Add the following method in the application delegate.m to open message detail view controller where there is message arrived. **Here is an example that messages in a `UITabBarController`, please update it appropriately according your project**.  
 ````objective-c
 // LM Step 1.5.2(Optional): Message Deep Linking
 // Find the message detail view controller and display message detail
