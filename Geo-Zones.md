@@ -24,13 +24,39 @@ Get Geo Zones via Custom Geo Zone Manager
 
 
 
-Subscribe to Geo Zone Events via Custom Geo Zone Manager
+Subscribe to Geo Zone Events via Custom Geo Zone Manager Delegate
 --------------
 
 ````objective-c
-// Get available geozones
-[LPCustomGeoZoneManager sharedManager].availableZones;
+@implementation LPZoneManagerDelegate
 
-// Get zones currently being monitored
-[LPCustomGeoZoneManager sharedManager].monitoredZones;
+- (void)zoneManager:(id<PWLPZoneManager>)zoneManager didEnterZone:(id<PWLPZone>)zone {
+    // When entering a geo zone
+}
+
+- (void)zoneManager:(id<PWLPZoneManager>)zoneManager didExitZone:(id<PWLPZone>)zone {
+    // When exiting a geo zone
+}
+
+- (void)zoneManager:(id<PWLPZoneManager>)zoneManager didAddZones:(NSArray *)zones {
+    // When new geo zones are added
+}
+
+- (void)zoneManager:(id<PWLPZoneManager>)zoneManager didModifyZones:(NSArray *)zones {
+    // When geo zones are modified
+}
+
+- (void)zoneManager:(id<PWLPZoneManager>)zoneManager didDeleteZones:(NSArray *)zoneIdentifiers {
+    // When geo zones are deleted
+}
+
+- (void)zoneManager:(id<PWLPZoneManager>)zoneManager didCheckInForZone:(id<PWLPZone>)zone {
+    
+}
+
+- (void)zoneManager:(id<PWLPZoneManager>)zoneManager failedCheckInForZone:(id<PWLPZone>)zone error:(NSError *)error {
+    
+}
+
+@end
 ````
