@@ -10,7 +10,7 @@ Get messages
 Fetch message
 
 ````objective-c
-[[PWLPZoneMessageManager sharedManager] fetchMessageWithIdentifier:((LPUIAlertView*)alertView).messageId completion:^(PWLPZoneMessage *message, NSError *error) {
+[[PWLPZoneMessageManager sharedManager] fetchMessageWithIdentifier:messageId completion:^(PWLPZoneMessage *message, NSError *error) {
     if (message) {
         // Handle the message
     } else if (error) {
@@ -22,7 +22,7 @@ Fetch message
 Read message
 
 ````objective-c
-[[PWLPZoneMessageManager sharedManager] readMessage:message.identifier completion:^(NSError *error) {
+[[PWLPZoneMessageManager sharedManager] readMessage:messageId completion:^(NSError *error) {
     if (error) {
         // Handle the error
     }
@@ -32,7 +32,7 @@ Read message
 Delete message
 
 ````objective-c
-[[PWLPZoneMessageManager sharedManager] deleteMessage:message.identifier completion:^(NSError *error) {
+[[PWLPZoneMessageManager sharedManager] deleteMessage:messageId completion:^(NSError *error) {
     if (error) {
         // Handle the error
     }
