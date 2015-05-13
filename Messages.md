@@ -57,7 +57,7 @@ And start it like the below:
 Message Deep Linking
 --------------
 
-Add the method to open message detail view controller. **Here is an example that messages in a `UITabBarController`, please update it appropriately according your project**.  
+Add the method in the application delegate.m to open message detail view controller. **Here is an example that messages in a `UITabBarController`, please update it appropriately according your project**.  
 ````objective-c
 // LM Step 1.5.2(Optional): Message Deep Linking
 // Find the message detail view controller and display message detail
@@ -101,7 +101,7 @@ Add the method to open message detail view controller. **Here is an example that
 }
 ````
 
-Add the method to handle message deep linking:
+Add the method in the application delegate.m to handle message deep linking:
 ````objective-c
 // LM Step 1.5.1(Optional): Message Deep Linking
 // Check if there is deep link message identifier in the user info
