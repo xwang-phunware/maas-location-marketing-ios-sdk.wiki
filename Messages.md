@@ -206,3 +206,27 @@ Handle deep linking message from `application: didFinishLaunchingWithOptions` li
     return YES;
 }
 ````
+
+Handle deep linking message from custom UIAlert like the below:
+````objective-c
+// LM Step 5.1(Optional):
+// Handle the local notification by youself
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if ([alertView isKindOfClass:[LPUIAlertView class]]) {
+        // It's only handle the customized 'LPUIAlertView'
+        if (buttonIndex == 1) {
+            [[PWLPZoneMessageManager sharedManager] fetchMessageWithIdentifier:((LPUIAlertView*)alertView).messageId completion:^(PWLPZoneMessage *message, NSError *error) {
+                dispatch_async(dispatch_get_main_queue(), ^{
+                    if (message) {
+                        // Show message detail in message detail view controller
+                        [self pushMessageDetailViewControllerWithMessage:message];
+                    } else if (error) {
+                        // Hand the error by youself
+                        [PubUtils displayError:error];
+                    }
+                });
+            }];
+        }
+    }
+}
+````
