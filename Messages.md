@@ -57,3 +57,4 @@ And start it like the below:
 Message Deep Linking
 --------------
 
+[Deep Linking](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/Message-Deep-Linking)
