@@ -1,4 +1,4 @@
-Make sure `PWLPLocalpointDelegate` added to your application delegate.h, then add the delegate method of `` to custom local notification in the delegate.m file. Here is an example to custom geo zone entry notification:
+Make sure `PWLPLocalpointDelegate` added to your application delegate.h, then add the delegate method of `localpointShouldDisplayLocalNotification` to custom local notification in the delegate.m file. Here is an example to custom geo zone entry notification:
 
 ````objective-c
 // Custom 'ENTRY' campaign local notification
