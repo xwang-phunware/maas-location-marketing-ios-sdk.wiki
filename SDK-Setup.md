@@ -1,4 +1,4 @@
-At the top of your application delegate (.h) file, import PWLocalpoint and add PWLocalpointDelegate like the following:
+At the top of your application delegate (.h) file, import `PWLocalpoint` and add `PWLocalpointDelegate` like the following:
 
 ````objective-c
 #import <PWLocalpoint/PWLocalpoint.h>
