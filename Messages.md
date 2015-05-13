@@ -100,3 +100,107 @@ Add the method to open message detail view controller. **Here is an example that
     }
 }
 ````
+
+Add the method to handle message deep linking
+````objective-c
+// LM Step 1.5.1(Optional): Message Deep Linking
+// Check if there is deep link message identifier in the user info
+- (void)handleMessageDeepLink:(NSDictionary*)userInfo {
+    // Get message identifier from the userInfo dictionary
+    NSString *messageId = [[PWLPZoneMessageManager sharedManager] parseMessageIdentifier:userInfo];
+    
+    if (!messageId) {
+        // No message to deep link
+        return;
+    }
+    
+    // Start to display loading indicator
+    [PubUtils showLoading];
+    
+    [[PWLPZoneMessageManager sharedManager] fetchMessageWithIdentifier:messageId completion:^(PWLPZoneMessage *message, NSError *error) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            // Stop displaying loading indicator
+            [PubUtils dismissLoading];
+            
+            if (message) {
+                // Go to display the specific message in message detail view controller
+                [self pushMessageDetailViewControllerWithMessage:message];
+            } else if (error) {
+                // To do something to handle the error.
+                [PubUtils displayError:error];
+            }
+        });
+    }];
+}
+````
+
+Handle deep linking message from location notification:
+
+````objective-c
+- (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification {
+    // LM Step 5.0(Optional):
+    // Display local notification as UIAlert when the app is running in foreground
+    if ([UIApplication sharedApplication].applicationState != UIApplicationStateBackground) {
+        NSString *title = nil;
+        NSString *body = nil;
+        if ([notification respondsToSelector:@selector(alertTitle)]) {
+            // It's for iOS 8.2+
+            title = notification.alertTitle;
+            body = notification.alertBody;
+        } else {
+            body = notification.alertBody;
+        }
+        
+        // Prepare the buttons on Alert view
+        NSString *cancelButton = nil;
+        NSString *viewButton = nil;
+        NSString *messageId = [[PWLPZoneMessageManager sharedManager] parseMessageIdentifier:notification.userInfo];
+        if (messageId) {
+            // Display 'OK' and 'View' button on the alert view if there is message related
+            cancelButton = @"OK";
+            viewButton = @"View";
+        } else {
+            // Or else just display an 'OK' button
+            cancelButton = @"OK";
+            viewButton = nil;
+        }
+        
+        // Use the customized 'UIAlertView' that it's easy to pass the message ID
+        LPUIAlertView *alert = [[LPUIAlertView alloc] initWithTitle:title
+                                                            message:body
+                                                           delegate:self
+                                                  cancelButtonTitle:cancelButton
+                                                  otherButtonTitles:viewButton, nil];
+        alert.messageId = messageId;
+        
+        [alert show];
+    } else {
+        [self handleMessageDeepLink:notification.userInfo];
+    }
+}
+````
+
+Handle deep linking message from `application: didFinishLaunchingWithOptions` like the below:
+
+````objective-c
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    
+    // LM Step 1.0(Required):
+    // Set a explicit configuration for LM
+    [PWLPConfiguration useConfiguration:[PWLPConfiguration defaultConfiguration]];
+    
+    // LM Step 1.1(Required):
+    // Start the service
+    [PWLocalpoint startWithZoneManagers:@[[LPCustomGeoZoneManager sharedManager]]];
+    
+    // LM Step 1.2(Required):
+    // Notify LM the app finishes launching
+    [PWLocalpoint didFinishLaunchingWithOptions:launchOptions];
+    
+    // LM Step 1.5.0(Optional):
+    // Handle message deep link
+    [self handleMessageDeepLink:launchOptions];
+    
+    return YES;
+}
+````
