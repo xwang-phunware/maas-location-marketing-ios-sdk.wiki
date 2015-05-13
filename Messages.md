@@ -101,7 +101,7 @@ Add the method to open message detail view controller. **Here is an example that
 }
 ````
 
-Add the method to handle message deep linking
+Add the method to handle message deep linking:
 ````objective-c
 // LM Step 1.5.1(Optional): Message Deep Linking
 // Check if there is deep link message identifier in the user info
