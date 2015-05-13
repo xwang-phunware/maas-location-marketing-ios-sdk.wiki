@@ -22,4 +22,5 @@ Configuration
 <p>![](https://raw.githubusercontent.com/phunware/maas-localpoint-ios-sdk/assets/images/lp_configuration.png)</p>
 
 - PWLocalpoint allows you configure the app as you want, the simplest way is to keep the configuration in the plist file.
+![](https://raw.githubusercontent.com/phunware/maas-localpoint-ios-sdk/assets/images/plist%20rows.png)
 <p>![](https://raw.githubusercontent.com/phunware/maas-localpoint-ios-sdk/assets/images/plist%20rows.png)</p>
