@@ -57,4 +57,4 @@ And start it like the below:
 Message Deep Linking
 --------------
 
-[Click to more detail](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/Message-Deep-Linking)
+Create a message deep linking handling class like ([MessageDeepLinkHandler.h](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessageDeepLinkHandler.h) / [MessageDeepLinkHandler.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessageDeepLinkHandler.m)).
