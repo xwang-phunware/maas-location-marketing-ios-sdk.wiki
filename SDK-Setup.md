@@ -1,7 +1,9 @@
-At the top of your application delegate (.m) file, add the following:
+At the top of your application delegate (.h) file, add the following:
 
 ````objective-c
 #import <PWLocalpoint/PWLocalpoint.h>
+
+@interface AppDelegate : UIResponder <UIApplicationDelegate, `PWLocalpointDelegate`>
 ````
 
 Inside your application delegate, you will need to initialize MaaSCore in the application:didFinishLaunchingWithOptions: method. 
