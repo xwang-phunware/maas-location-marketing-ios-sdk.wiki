@@ -56,3 +56,47 @@ And start it like the below:
 
 Message Deep Linking
 --------------
+
+Add the method to open message detail view controller. **Here is an example that messages in a `UITabBarController`, please update it appropriately according your project**.  
+````objective-c
+// LM Step 1.5.2(Optional): Message Deep Linking
+// Find the message detail view controller and display message detail
+- (void)pushMessageDetailViewControllerWithMessage:(PWLPZoneMessage*)message {
+    // Try to get message detail view controller from story board
+    UIStoryboard *storyboard = [UIStoryboard storyboardWithName:PWMainStoryBoardName bundle:nil];
+    MessageDetailViewController *messageDetailController = [storyboard instantiateViewControllerWithIdentifier:MessageDetailViewControllerIdentifier];
+    // Set the message to display in the message detail view controller
+    messageDetailController.message = message;
+    
+    // Find the message list view controller in the tabbar
+    UITabBarController *tabBar = (UITabBarController *)self.window.rootViewController;
+    NSInteger indexOfController = 0;
+    for (UIViewController *controller in tabBar.viewControllers) {
+        UIViewController *tabRootController = nil;
+        UIViewController *tabVisibleController = nil;
+        if ([controller isKindOfClass:[UINavigationController class]]) {
+            tabRootController = [(UINavigationController*)controller viewControllers].firstObject;
+            tabVisibleController = [(UINavigationController*)controller visibleViewController];
+        } else {
+            tabRootController = controller;
+            tabVisibleController = controller;
+        }
+        
+        // Check every visible view controller to find message list/detail view controller
+        if ([tabRootController isKindOfClass:[MessagesTableViewController class]]) {
+            if ([tabVisibleController isKindOfClass:[MessageDetailViewController class]]) {
+                // It's message detail view controller, it's to reload it with the current message
+                tabBar.selectedIndex = indexOfController;
+                ((MessageDetailViewController*)tabVisibleController).message = message;
+                [tabVisibleController viewDidLoad];
+            } else {
+                // It's message list view controller, it's to `push` a message detail view controller
+                tabBar.selectedIndex = indexOfController;
+                [(UINavigationController *)tabBar.selectedViewController pushViewController:messageDetailController animated:YES];
+            }
+        }
+        
+        indexOfController ++;
+    }
+}
+````
