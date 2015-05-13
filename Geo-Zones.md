@@ -51,11 +51,11 @@ Subscribe to Geo Zone Events via Custom Geo Zone Manager Delegate
 }
 
 - (void)zoneManager:(id<PWLPZoneManager>)zoneManager didCheckInForZone:(id<PWLPZone>)zone {
-    
+    // When successfully checkin a geo zone
 }
 
 - (void)zoneManager:(id<PWLPZoneManager>)zoneManager failedCheckInForZone:(id<PWLPZone>)zone error:(NSError *)error {
-    
+    // When failed checkin a geo zone
 }
 
 @end
