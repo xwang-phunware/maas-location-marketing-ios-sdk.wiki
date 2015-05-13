@@ -57,7 +57,7 @@ And start it like the below:
 Message Deep Linking
 --------------
 
-Create a message deep linking handling class like ([MessageDeepLinkHandler.h](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessageDeepLinkHandler.h) / [MessageDeepLinkHandler.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessageDeepLinkHandler.m)). The only change you may need to make is the `pushMessageDetailViewControllerWithMessage` method in the class, the example shows how to open message detail view controller ([MessagesTableViewController.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessagesTableViewController.m) > [MessageDetailViewController.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessageDetailViewController.m)) from the `UITabBarController`.
+Copy the message deep linking handler class ([MessageDeepLinkHandler.h](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessageDeepLinkHandler.h) / [MessageDeepLinkHandler.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessageDeepLinkHandler.m)) to your project, then check and update `pushMessageDetailViewControllerWithMessage` method appropriately. 
 
 ````objective-c
 - (void)pushMessageDetailViewControllerWithMessage:(PWLPZoneMessage*)message {
