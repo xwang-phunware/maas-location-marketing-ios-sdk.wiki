@@ -59,7 +59,7 @@ Message Deep Linking
 
 Create a message deep linking handling class like ([MessageDeepLinkHandler.h](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessageDeepLinkHandler.h) / [MessageDeepLinkHandler.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessageDeepLinkHandler.m)). 
 
-The only change you properly need to make about this class is the `pushMessageDetailViewControllerWithMessage` method, which shows how to open message detail view controller ([MessageDetailViewController.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessageDetailViewController.m)) in the `UITabBarController`.
+The only change you may need to make is the `pushMessageDetailViewControllerWithMessage` method in the class, which implementation is to open message detail view controller ([MessageDetailViewController.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessageDetailViewController.m)) in the `UITabBarController` and its parent is messages view controller ([MessagesTableViewController.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessagesTableViewController.m)).
 
 ````objective-c
 - (void)pushMessageDetailViewControllerWithMessage:(PWLPZoneMessage*)message {
