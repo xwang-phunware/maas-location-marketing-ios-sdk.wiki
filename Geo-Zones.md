@@ -11,8 +11,10 @@ Then start PWLocalpoint with your custom geo zone manager instead of the standar
 
 
 
-Get Geo Zones via Custom Geo Zone Manager
+Get Geo Zones
 --------------
+
+It's depending on the custom geo zone manager `LPCustomGeoZoneManager` and like the below:
 
 ````objective-c
 // Get available geozones
@@ -24,8 +26,10 @@ Get Geo Zones via Custom Geo Zone Manager
 
 
 
-Subscribe to Geo Zone Events via Custom Geo Zone Manager Delegate
+Subscribe to Geo Zone Events
 --------------
+
+It's depending on the custom geo zone manager `LPCustomGeoZoneManager` and like the below:
 
 ````objective-c
 @implementation LPZoneManagerDelegate
