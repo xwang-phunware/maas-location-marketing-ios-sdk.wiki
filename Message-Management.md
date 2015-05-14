@@ -66,14 +66,26 @@ Copy the message deep linking handler class ([MessageDeepLinkHandler.h](https://
 }
 ````
 
+Create a property of `MessageDeepLinkHandler` in your application delegate.m file:
+
+````objective-c
+@interface AppDelegate ()
+
+@property (nonatomic, strong) MessageDeepLinkHandler *deepLinkHandler;
+
+@end
+
+````obj
+
 Add the following to `application: didFinishLaunchingWithOptions:` method in your application delegate.m file:
 
 ````objective-c
-[[MessageDeepLinkHandler new] process:launchOptions];
+self.deepLinkHandler = [MessageDeepLinkHandler new];
+[self.deepLinkHandler process:launchOptions];
 ````
 
 Add the following to `application: didReceiveLocalNotification:` method in your application delegate.m file:
 
 ````objective-c
-[[MessageDeepLinkHandler new] process:notification];
+[self.deepLinkHandler process:notification];
 ````
