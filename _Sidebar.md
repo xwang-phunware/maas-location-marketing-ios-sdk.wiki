@@ -10,5 +10,6 @@
 <li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/Message-Management">Message Management</a></li>
 <li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/Attribute-Management">Attribute Management</a></li>
 <li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/Custom-Local-Notification">Custom Local Notification</a></li>
+<li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/BLE-Integration">BLE Integration</a></li>
 </ul>
 </ul>
