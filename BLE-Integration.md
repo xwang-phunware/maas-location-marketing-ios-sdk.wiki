@@ -1,0 +1,13 @@
+Interact with iBeacon
+--------------
+
+ We created an [sample application](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/iBeacon) help you integrate with iBeacon, you just need copy the following class two your project and replace the URL `https://dl.dropboxusercontent.com/u/117922424/beacons.json` with yours in `LPBeaconManager.m`, and we strongly recommend you keep a copy to `beacons.json` in your application, which is used when it's failed to fetch beacon information from remote.
+- [LPBeaconManager.h](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/iBeacon/PWLMSample/BLE/LPBeaconManager.h)
+- [LPBeaconManager.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/iBeacon/PWLMSample/BLE/LPBeaconManager.m)
+- [LPBeaconZone.h](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/iBeacon/PWLMSample/BLE/LPBeaconZone.h)
+- [LPBeaconZone.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/iBeacon/PWLMSample/BLE/LPBeaconZone.m)
+
+
+
+Interact with 3rd-party SDK
+--------------
