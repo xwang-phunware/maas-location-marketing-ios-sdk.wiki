@@ -11,3 +11,20 @@ Interact with iBeacon
 
 Interact with 3rd-party SDK
 --------------
+
+Start PWLocalpoint service with `PWLPGeoZoneManager` and `PWLPProximityZoneManager`:
+
+````objective-c
+[PWLocalpoint startWithZoneManagers:@[[LPCustomGeoZoneManager sharedManager],
+                                          [LPCustomProximityZoneManager sharedManager]]];
+````
+
+Forward the proximity events when 3rd-party SDK fires proximity events:
+
+````objective-c
+// Entry event
+[self.proximityZoneManager enteredZone:zone];
+
+// Exit event
+[self.proximityZoneManager exitedZone:zone];
+````
