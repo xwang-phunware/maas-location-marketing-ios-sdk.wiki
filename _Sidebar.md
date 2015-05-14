@@ -14,6 +14,6 @@
 </ul>
 <li>Migrate From 2.x to 3.x</li>
 <ul>
-<li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/SDK-Setup">SDK Setup</a></li>
+<li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/Project-SDK-Setup">Project/SDK Setup</a></li>
 </ul>
 </ul>
