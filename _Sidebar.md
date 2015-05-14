@@ -1,5 +1,5 @@
 <ul>
-<li><a href="https://github.com/phunware/maas-localpoint-ios-sdk/wiki/1.-Mandatory-Tasks">Mandatory Tasks</a></li>
+<li>Mandatory Tasks</li>
 <ul>
 <li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/Project-Setup">Project Setup</a></li>
 <li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/SDK-Setup">SDK Setup</a></li>
