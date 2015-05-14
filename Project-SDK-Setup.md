@@ -26,5 +26,3 @@ You have to specify the configuration explicitly although you configuring them i
 ````objective-c
 [PWLPConfiguration useConfiguration:[PWLPConfiguration defaultConfiguration]];
 ````
-
-
