@@ -1,4 +1,4 @@
-CocoaPods in 3.x
+Adopt CocoaPods
 --------------
 
 You don't have to copy the framework and import its dependency to your project, just need to add the following pod to your `Podfile` to use PWLocalpoint:
@@ -7,12 +7,12 @@ pod 'PWLocalpoint', :git => 'git@github.com:xwang-phunware/maas-location-marketi
 ````
 
 
-Package name changes
+Change Package Name
 --------------
 Replace all `#import <Localpoint/Localpoint.h>` with `#import <PWLocalpoint/PWLocalpoint.h>` in your project.
 
 
-No need to stop service in 3.x
+Remove **stop** method 
 --------------
 
 LM SDK v3.x detect the current state of application and stop it whenever possible.
