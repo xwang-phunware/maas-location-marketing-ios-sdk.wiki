@@ -18,3 +18,13 @@ Remove **stop** Method
 LM SDK v3.x detect the current state of application and stop it whenever possible.
 
 
+Specify Configuration Explicitly
+--------------
+
+You have to specify the configuration explicitly although you configuring them in the plist file:
+
+````objective-c
+[PWLPConfiguration useConfiguration:[PWLPConfiguration defaultConfiguration]];
+````
+
+
