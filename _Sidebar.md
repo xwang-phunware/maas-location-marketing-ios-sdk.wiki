@@ -15,5 +15,7 @@
 <li>Migrate From 2.x to 3.x</li>
 <ul>
 <li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/Project-SDK-Setup">Project/SDK Setup</a></li>
+<li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/Location-vs-Geo-Zone">Location vs Geo Zone</a></li>
+<li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/Messages">Messages</a></li>
 </ul>
 </ul>
