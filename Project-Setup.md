@@ -18,7 +18,7 @@ pod 'PWLocalpoint', :git => 'git@github.com:xwang-phunware/maas-location-marketi
 Configuration
 ------------
 
-- PWLocalpoint requires you to enable "Background Modes > Remote notifications" in the app Capabilities. 
+- It's required to enable "Background Modes > Remote notifications" in the app Capabilities. 
 ![](https://raw.githubusercontent.com/phunware/maas-localpoint-ios-sdk/assets/images/lp_configuration.png)
 
 - PWLocalpoint allows you put the LM SDK credential anywhere as you want, and customs usually put them into the plist file like the below.
