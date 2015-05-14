@@ -12,4 +12,8 @@
 <li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/Custom-Local-Notification">Custom Local Notification</a></li>
 <li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/BLE-Integration">BLE Integration</a></li>
 </ul>
+<li>Migrate From 2.x to 3.x</li>
+<ul>
+<li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/SDK-Setup">SDK Setup</a></li>
+</ul>
 </ul>
