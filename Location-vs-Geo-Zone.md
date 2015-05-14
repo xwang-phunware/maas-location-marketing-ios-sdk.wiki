@@ -21,7 +21,7 @@ In v3.x, you have to manually instantiate `PWLPGeoZoneManager` and keep a refere
 ````
 
 
-Replace the Listener with Delegate or Notification
+LPLocationListener vs PWLPZoneManagerDelegate / Notification
 --------------
 
 The delegate example: [LPCustomGeoZoneManager](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/Custom%20Listeners/PWLMSample/Listeners/LPCustomGeoZoneManager.m)
