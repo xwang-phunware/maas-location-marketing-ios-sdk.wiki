@@ -12,7 +12,7 @@ Change Package Name
 Replace all `#import <Localpoint/Localpoint.h>` with `#import <PWLocalpoint/PWLocalpoint.h>` in your project.
 
 
-Remove **stop** method 
+Remove **stop** Method 
 --------------
 
 LM SDK v3.x detect the current state of application and stop it whenever possible.
