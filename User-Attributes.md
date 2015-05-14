@@ -55,7 +55,7 @@ Fetch related custom identifier for current device:
 
 Update custom identifier:
 ````objective-c
-[[PWLPAttributeManager sharedManager] updateCustomIdentifier:customId completion:^(NSError *error) {
+[[PWLPAttributeManager sharedManager] updateCustomIdentifier:identifier completion:^(NSError *error) {
     if (error) {
         // Handle the error
     }
