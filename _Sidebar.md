@@ -17,5 +17,6 @@
 <li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/Project-SDK-Setup">Project/SDK Setup</a></li>
 <li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/Location-vs-Geo-Zone">Location vs Geo Zone</a></li>
 <li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/Messages">Messages</a></li>
+<li><a href="https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/wiki/User-Attribute-vs-Custom-ID">User Attribute vs Custom ID</a></li>
 </ul>
 </ul>
