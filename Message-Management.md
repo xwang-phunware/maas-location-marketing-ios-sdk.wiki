@@ -75,7 +75,7 @@ Create a property of `MessageDeepLinkHandler` in your application delegate.m fil
 
 @end
 
-````obj
+````
 
 Add the following to `application: didFinishLaunchingWithOptions:` method in your application delegate.m file:
 
