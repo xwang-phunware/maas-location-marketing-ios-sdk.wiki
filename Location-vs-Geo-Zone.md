@@ -19,3 +19,12 @@ In v3.x, you have to manually instantiate `PWLPGeoZoneManager` and keep a refere
 // Get zones currently being monitored
 [LPCustomGeoZoneManager sharedManager].monitoredZones;
 ````
+
+
+Replace the Listener with Delegate or Notification
+--------------
+
+The delegate example: [LPCustomGeoZoneManager](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/Custom%20Listeners/PWLMSample/Listeners/LPCustomGeoZoneManager.m)
+
+The notification example: [LPZoneEventListener](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/Custom%20Listeners/PWLMSample/Listeners/LPZoneEventListener.m)
+
