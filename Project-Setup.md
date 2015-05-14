@@ -21,5 +21,5 @@ Configuration
 - PWLocalpoint requires you to enable "Background Modes > Remote notifications" in the app Capabilities. 
 ![](https://raw.githubusercontent.com/phunware/maas-localpoint-ios-sdk/assets/images/lp_configuration.png)
 
-- PWLocalpoint allows you configure the app as you want, the simplest way is to keep the configuration in the plist file like the below, you also can keep them in any other place and pass to SDK before you start.
+- PWLocalpoint allows you put the LM SDK credential anywhere as you want, and customs usually put them into the plist file like the below.
 ![](https://raw.githubusercontent.com/phunware/maas-localpoint-ios-sdk/assets/images/plist_rows.png)
