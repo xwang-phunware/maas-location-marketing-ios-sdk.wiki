@@ -6,7 +6,7 @@ At the top of your application delegate (.h) file, import `PWLocalpoint` and add
 @interface AppDelegate : UIResponder <UIApplicationDelegate, PWLocalpointDelegate>
 ````
 
-Inside your application delegate, you will need to initialize MaaSCore in the application:didFinishLaunchingWithOptions: method. 
+Inside your application delegate (.m) file, you will need to start PWLocalpoint in the application:didFinishLaunchingWithOptions: method. 
 
 ````objective-c
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
@@ -26,7 +26,7 @@ Inside your application delegate, you will need to initialize MaaSCore in the ap
 }
 ````
 
-Since PWLocalpoint v3.0, the *application developer* is not responsible with registering for remote notifications with Apple. Apple has three primary methods for handling remote notifications. You will need to implement these in your application delegate, forwarding the results to PWAlerts:
+Since PWLocalpoint v3.0, the *application developer* is not responsible for registering for remote notifications with Apple. But you will need to implement these in your application delegate:
 
 ````objective-c
 - (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken {
