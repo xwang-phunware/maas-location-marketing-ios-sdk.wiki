@@ -1,9 +1,9 @@
-Start with Custom *PWLPGeoZoneManager*
+Keep a reference with *PWLPGeoZoneManager*
 --------------
 
-Create your own custom geo zone manager ([LPCustomGeoZoneManager.h](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/Custom%20Listeners/PWLMSample/Listeners/LPCustomGeoZoneManager.h) / [LPCustomGeoZoneManager.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/Custom%20Listeners/PWLMSample/Listeners/LPCustomGeoZoneManager.m)).
+You need to start PWLocalpoint service with your specified `PWLPGeoZoneManager` and keep a reference for interacting with it. Here is example for creating a singleton LPCustomGeoZoneManager ([LPCustomGeoZoneManager.h](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/Custom%20Listeners/PWLMSample/Listeners/LPCustomGeoZoneManager.h) / [LPCustomGeoZoneManager.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/Custom%20Listeners/PWLMSample/Listeners/LPCustomGeoZoneManager.m)).
 
-Then start PWLocalpoint with your custom geo zone manager instead of the standard in the `application: didFinishLaunchingWithOptions:` of application delegate (.m) file.
+Then you can start with it in the `application: didFinishLaunchingWithOptions:` of application delegate (.m) file.
 ````objective-c
 [PWLocalpoint startWithZoneManagers:@[[LPCustomGeoZoneManager sharedManager]]];
 ````
@@ -14,13 +14,13 @@ Then start PWLocalpoint with your custom geo zone manager instead of the standar
 Get Geo Zones
 --------------
 
-It's depending on the custom geo zone manager `LPCustomGeoZoneManager` and like the below:
+The singleton `LPCustomGeoZoneManager` was created in previous step and you can interact with geo zones as the below:
 
 ````objective-c
-// Get available geozones
+// Get available geo zones
 [LPCustomGeoZoneManager sharedManager].availableZones;
 
-// Get zones currently being monitored
+// Get geo zones currently being monitored
 [LPCustomGeoZoneManager sharedManager].monitoredZones;
 ````
 
@@ -29,7 +29,7 @@ It's depending on the custom geo zone manager `LPCustomGeoZoneManager` and like 
 Subscribe to Geo Zone Events
 --------------
 
-It's depending on the custom geo zone manager `LPCustomGeoZoneManager` and like the below:
+The singleton `LPCustomGeoZoneManager` was created in previous step and its delegate methods are as the below:
 
 ````objective-c
 @implementation LPZoneManagerDelegate
