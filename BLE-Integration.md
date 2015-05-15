@@ -1,3 +1,15 @@
+Keep a reference with *LPProximityZoneManager*
+--------------
+
+You need to start PWLocalpoint service with your specified `LPProximityZoneManager` and keep a reference for interacting with it. Here is example for creating a singleton PWLPCustomProximityZoneManager ([PWLPCustomProximityZoneManager.h](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Listeners/LPCustomProximityZoneManager.h) / [PWLPCustomProximityZoneManager.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Listeners/LPCustomProximityZoneManager.m)).
+
+Then you can start with it in the `application: didFinishLaunchingWithOptions:` of application delegate (.m) file.
+````objective-c
+[PWLocalpoint startWithZoneManagers:@[[LPCustomProximityZoneManager sharedManager]]];
+````
+
+
+
 Interact with iBeacon
 --------------
 
@@ -12,14 +24,7 @@ Interact with iBeacon
 Interact with 3rd-party SDK
 --------------
 
-Start PWLocalpoint service with `PWLPGeoZoneManager` and `PWLPProximityZoneManager`:
-
-````objective-c
-[PWLocalpoint startWithZoneManagers:@[[LPCustomGeoZoneManager sharedManager],
-                                          [LPCustomProximityZoneManager sharedManager]]];
-````
-
-Forward the proximity events when 3rd-party SDK fires proximity events:
+You just need to forward the proximity events when 3rd-party SDK fires:
 
 ````objective-c
 // Entry event
