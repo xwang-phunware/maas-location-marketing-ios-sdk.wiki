@@ -52,28 +52,30 @@ The PWLocalpoint SDK posts the corresponding notification when message is receiv
 Message Deep Linking
 --------------
 
-Copy the message deep linking handler class ([MessageDeepLinkHandler.h](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessageDeepLinkHandler.h) / [MessageDeepLinkHandler.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessageDeepLinkHandler.m)) to your project, then check and update `pushMessageDetailViewControllerWithMessage` method appropriately. 
+Message deep linking can be triggered by tapping the notification from notification tray or an prompted alert when the app is running in foreground.
+
+We have an example to handle all of those, you just need to copy the sample class ([MessageDeepLinkHandler.h](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessageDeepLinkHandler.h) / [MessageDeepLinkHandler.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Messages/MessageDeepLinkHandler.m)) to your project, and then update it accordingly, we strongly recommend you double check or re-implement the method `pushMessageDetailViewControllerWithMessage`: 
 
 ````objective-c
 - (void)pushMessageDetailViewControllerWithMessage:(PWLPZoneMessage*)message {
-    // Here is your code to open message detail view controller
+    // Keep the sample implementation or re-implementation it here.
 }
 ````
 
-Create a property of `MessageDeepLinkHandler` in your application delegate.h/m file:
+Create a property of `MessageDeepLinkHandler` in your application delegate (.h/m) file:
 
 ````objective-c
 @property (nonatomic, strong) MessageDeepLinkHandler *deepLinkHandler;
 ````
 
-Add the following to `application: didFinishLaunchingWithOptions:` method in your application delegate.m file:
+Add the following to `application: didFinishLaunchingWithOptions:` method in your application delegate (.m) file:
 
 ````objective-c
 self.deepLinkHandler = [MessageDeepLinkHandler new];
 [self.deepLinkHandler process:launchOptions];
 ````
 
-Add the following to `application: didReceiveLocalNotification:` method in your application delegate.m file:
+Add the following to `application: didReceiveLocalNotification:` method in your application delegate (.m) file:
 
 ````objective-c
 [self.deepLinkHandler process:notification];
