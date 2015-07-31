@@ -39,14 +39,14 @@ You will need to create a JSON file that contains a list of all your beacons. Ev
 ```
 
 
-## 3. Keep a reference with *LPProximityZoneManager*
+## 3. Start with *LPProximityZoneManager*
 --------------
 
 You need to start PWLocalpoint service with your specified `LPProximityZoneManager` and keep a reference for interacting with it. Here is example for creating a singleton PWLPCustomProximityZoneManager ([PWLPCustomProximityZoneManager.h](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Listeners/LPCustomProximityZoneManager.h) / [PWLPCustomProximityZoneManager.m](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/All%20Features/PWLMSample/Listeners/LPCustomProximityZoneManager.m)).
 
 Then you can start with it in the `application: didFinishLaunchingWithOptions:` of application delegate (.m) file.
 ````objective-c
-[PWLocalpoint startWithZoneManagers:@[[LPCustomProximityZoneManager sharedManager]]];
+[PWLocalpoint startWithZoneManagers:@[[GPS Zone Manager],[LPCustomProximityZoneManager sharedManager]]];
 ````
 
 
