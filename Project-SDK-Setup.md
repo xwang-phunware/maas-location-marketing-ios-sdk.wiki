@@ -7,21 +7,24 @@ pod 'PWLocalpoint', :git => 'git@github.com:xwang-phunware/maas-location-marketi
 ````
 
 
-Change Package Name
+Change Framework Name
 --------------
-Replace all `#import <Localpoint/Localpoint.h>` with `#import <PWLocalpoint/PWLocalpoint.h>` in your project.
+Update `#import <Localpoint/Localpoint.h>`, use `#import <PWLocalpoint/PWLocalpoint.h>` instead.
 
 
 Remove `stop` Method 
 --------------
 
-LM SDK v3.x detect the current state of application and stop it whenever possible.
+No need to stop location marketing service any more in your code, SDK will do it itself.
+````objective-c
+[[LPLocalpointService instance] stop];
+````
 
 
 Specify Configuration Explicitly
 --------------
 
-You have to specify the configuration explicitly although you configuring them in the plist file:
+The configuration has to be explicitly specified although `LPAppId`, `LPBrand` and `LPServer` are already in the plist file:
 
 ````objective-c
 [PWLPConfiguration useConfiguration:[PWLPConfiguration defaultConfiguration]];
