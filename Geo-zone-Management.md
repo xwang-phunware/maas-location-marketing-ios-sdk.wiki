@@ -29,7 +29,7 @@ The singleton `LPCustomGeoZoneManager` was created in previous step and you can 
 Subscribe to Geo Zone Events
 --------------
 
-The singleton `LPCustomGeoZoneManager` was created in previous step and its delegate methods are as the below:
+Delegation methods of `LPCustomGeoZoneManager` will be invoked whenever location event occurs:
 
 ````objective-c
 @implementation LPZoneManagerDelegate
