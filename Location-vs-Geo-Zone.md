@@ -1,30 +1,34 @@
 Geofence vs Geo Zone
 --------------
 
-Geofence location has been renamed as Geo Zone since v3.x
+Geofence goes away since v3.x, we use Geo Zone instead.
 
 
 
 LPLocationManager vs PWLPGeoZoneManager
 --------------
 
-You can directly get the singleton instance of `LPLocationManager` to interact with messages in v2.x.
+Before v3.0, the instance reference of `LPLocationManager` is always keeping inside `[LPLocalpointService instance]` after service is stared, which provides a couple of methods for you query/fetch locations.
 
-In v3.x, you have to manually instantiate `PWLPGeoZoneManager` and keep a reference for you cross-project use, and `PWLPGeoZoneManager` only returns available zones and monitoring zones.
+In v3.x, it's required to pass a instance of `PWLPGeoZoneManager` to start location marketing service, the passed instance should be kept for getting available zones and monitored zones whenever possible. 
 
 ````objective-c
 // Get available geozones
-[LPCustomGeoZoneManager sharedManager].availableZones;
+NSArray *availableZones = geoZoneManager.availableZones;
 
 // Get zones currently being monitored
-[LPCustomGeoZoneManager sharedManager].monitoredZones;
+NSArray *monitoredZones = geoZoneManager.monitoredZones;
 ````
 
 
 LPLocationListener vs Delegate / Notification
 --------------
 
-The delegate example: [LPCustomGeoZoneManager](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/Custom%20Listeners/PWLMSample/Listeners/LPCustomGeoZoneManager.m)
+Before v3.0, you need to set location listener for `[LPLocalpointService instance]` to get notified when location event occurs.
 
-The notification example: [LPZoneEventListener](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/Custom%20Listeners/PWLMSample/Listeners/LPZoneEventListener.m)
+In v3.x, it's required to pass a instance of `PWLPGeoZoneManager` to start location marketing service, then any of location events will notify its delegation methods. 
+
+Your `PWLPGeoZoneManager` example: [LPCustomGeoZoneManager](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/Custom%20Listeners/PWLMSample/Listeners/LPCustomGeoZoneManager.m)
+
+The delegation of `PWLPGeoZoneManager` example: [LPZoneEventListener](https://github.com/xwang-phunware/maas-location-marketing-ios-sdk/blob/master/Samples/Custom%20Listeners/PWLMSample/Listeners/LPZoneEventListener.m)
 
